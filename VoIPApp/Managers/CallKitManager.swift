@@ -6,7 +6,7 @@ class CallKitManager: NSObject {
     
     private let callController = CXCallController()
     private let provider: CXProvider
-    private var activeCalls: [UUID: Call] = [:]
+    internal var activeCalls: [UUID: Call] = [:]
     
     weak var voipManager: VoIPManager?
     

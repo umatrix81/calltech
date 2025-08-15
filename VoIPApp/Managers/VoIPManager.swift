@@ -152,8 +152,14 @@ extension VoIPManager: PJSIPWrapperDelegate {
                     print("Failed to report incoming call to CallKit: \(error)")
                     self.hangupCall(callId: callId)
                 } else {
-                    if let uuid = self.callKitManager?.activeCalls.first(where: { $0.value.pjsipCallId == nil })?.key {
-                        self.callKitManager?.setPJSIPCallId(uuid: uuid, callId: callId)
+                    // Find the most recent call without a PJSIP ID and assign it
+                    if let callKitManager = self.callKitManager {
+                        for (uuid, call) in callKitManager.activeCalls {
+                            if call.pjsipCallId == nil {
+                                callKitManager.setPJSIPCallId(uuid: uuid, callId: callId)
+                                break
+                            }
+                        }
                     }
                 }
             }

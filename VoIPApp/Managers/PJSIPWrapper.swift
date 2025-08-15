@@ -40,6 +40,117 @@ protocol PJSIPWrapperDelegate: AnyObject {
     func onCallMediaState(callId: Int, hasMedia: Bool)
 }
 
+// MARK: - PJSIP Mock Types (Replace with actual PJSIP imports after pod install)
+typealias pjsua_acc_id = Int32
+typealias pjsua_call_id = Int32
+typealias pjsua_transport_id = Int32
+typealias pj_ssize_t = Int32
+
+struct pjsua_config {
+    var cb: pjsua_callback = pjsua_callback()
+}
+
+struct pjsua_callback {
+    var on_reg_state: ((pjsua_acc_id) -> Void)?
+    var on_incoming_call: ((pjsua_acc_id, pjsua_call_id, UnsafeMutableRawPointer?) -> Void)?
+    var on_call_state: ((pjsua_call_id, UnsafeMutablePointer<pjsua_call_info>?) -> Void)?
+    var on_call_media_state: ((pjsua_call_id) -> Void)?
+}
+
+struct pjsua_logging_config {
+    var level: Int32 = 0
+    var console_level: Int32 = 0
+}
+
+struct pjsua_media_config {
+    var clock_rate: Int32 = 0
+    var snd_clock_rate: Int32 = 0
+    var ec_tail_len: Int32 = 0
+}
+
+struct pjsua_transport_config {
+    var port: Int32 = 0
+}
+
+struct pjsua_acc_config {
+    var id: pj_str_t = pj_str_t()
+    var reg_uri: pj_str_t = pj_str_t()
+    var cred_count: Int32 = 0
+    var cred_info: (pjsip_cred_info, pjsip_cred_info, pjsip_cred_info, pjsip_cred_info, pjsip_cred_info, pjsip_cred_info, pjsip_cred_info, pjsip_cred_info) = (pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info(), pjsip_cred_info())
+    var proxy_cnt: Int32 = 0
+    var proxy: (pj_str_t, pj_str_t, pj_str_t, pj_str_t, pj_str_t, pj_str_t, pj_str_t, pj_str_t) = (pj_str_t(), pj_str_t(), pj_str_t(), pj_str_t(), pj_str_t(), pj_str_t(), pj_str_t(), pj_str_t())
+    var use_srtp: Int32 = 0
+    var srtp_secure_signaling: Int32 = 0
+}
+
+struct pjsip_cred_info {
+    var realm: pj_str_t = pj_str_t()
+    var scheme: pj_str_t = pj_str_t()
+    var username: pj_str_t = pj_str_t()
+    var data: pj_str_t = pj_str_t()
+}
+
+struct pj_str_t {
+    var ptr: UnsafeMutablePointer<CChar>? = nil
+    var slen: pj_ssize_t = 0
+}
+
+struct pjsua_acc_info {
+    var status: Int32 = 0
+}
+
+struct pjsua_call_info {
+    var state: pjsip_inv_state = PJSIP_INV_STATE_NULL
+    var remote_info: pj_str_t = pj_str_t()
+    var media_status: pjsua_call_media_status = PJSUA_CALL_MEDIA_NONE
+    var conf_slot: Int32 = 0
+}
+
+enum pjsip_inv_state: Int32 {
+    case PJSIP_INV_STATE_NULL = 0
+    case PJSIP_INV_STATE_CALLING = 1
+    case PJSIP_INV_STATE_INCOMING = 2
+    case PJSIP_INV_STATE_EARLY = 3
+    case PJSIP_INV_STATE_CONNECTING = 4
+    case PJSIP_INV_STATE_CONFIRMED = 5
+    case PJSIP_INV_STATE_DISCONNECTED = 6
+}
+
+enum pjsua_call_media_status: Int32 {
+    case PJSUA_CALL_MEDIA_NONE = 0
+    case PJSUA_CALL_MEDIA_ACTIVE = 1
+    case PJSUA_CALL_MEDIA_LOCAL_HOLD = 2
+    case PJSUA_CALL_MEDIA_REMOTE_HOLD = 3
+    case PJSUA_CALL_MEDIA_ERROR = 4
+}
+
+let PJSUA_INVALID_ID: pjsua_call_id = -1
+let PJMEDIA_SRTP_MANDATORY: Int32 = 2
+let PJSIP_TRANSPORT_UDP: Int32 = 1
+let PJSIP_TRANSPORT_TCP: Int32 = 2
+let PJSIP_TRANSPORT_TLS: Int32 = 3
+let PJ_TRUE: Int32 = 1
+
+// MARK: - Mock PJSIP Functions (Replace with actual PJSIP calls after pod install)
+func pjsua_create() -> Int32 { return 0 }
+func pjsua_config_default(_ cfg: inout pjsua_config) {}
+func pjsua_logging_config_default(_ cfg: inout pjsua_logging_config) {}
+func pjsua_media_config_default(_ cfg: inout pjsua_media_config) {}
+func pjsua_transport_config_default(_ cfg: inout pjsua_transport_config) {}
+func pjsua_acc_config_default(_ cfg: inout pjsua_acc_config) {}
+func pjsua_init(_ ua_cfg: inout pjsua_config, _ log_cfg: inout pjsua_logging_config, _ media_cfg: inout pjsua_media_config) -> Int32 { return 0 }
+func pjsua_start() -> Int32 { return 0 }
+func pjsua_transport_create(_ type: Int32, _ cfg: inout pjsua_transport_config, _ p_id: inout pjsua_transport_id) -> Int32 { return 0 }
+func pjsua_acc_add(_ cfg: inout pjsua_acc_config, _ is_default: Int32, _ p_acc_id: inout pjsua_acc_id) -> Int32 { return 0 }
+func pjsua_acc_get_info(_ acc_id: pjsua_acc_id, _ info: inout pjsua_acc_info) -> Int32 { return 0 }
+func pjsua_call_make_call(_ acc_id: pjsua_acc_id, _ dst_uri: pj_str_t, _ options: Int32, _ user_data: UnsafeMutableRawPointer?, _ msg_data: UnsafeMutableRawPointer?, _ p_call_id: inout pjsua_call_id) -> Int32 { return 0 }
+func pjsua_call_answer(_ call_id: pjsua_call_id, _ code: Int32, _ reason: UnsafePointer<pj_str_t>?, _ msg_data: UnsafeMutableRawPointer?) -> Int32 { return 0 }
+func pjsua_call_hangup(_ call_id: pjsua_call_id, _ code: Int32, _ reason: UnsafePointer<pj_str_t>?, _ msg_data: UnsafeMutableRawPointer?) -> Int32 { return 0 }
+func pjsua_call_get_info(_ call_id: pjsua_call_id, _ info: inout pjsua_call_info) -> Int32 { return 0 }
+func pjsua_conf_connect(_ source: Int32, _ sink: Int32) -> Int32 { return 0 }
+func pjsua_conf_disconnect(_ source: Int32, _ sink: Int32) -> Int32 { return 0 }
+func pjsua_destroy() -> Int32 { return 0 }
+
 class PJSIPWrapper {
     
     weak var delegate: PJSIPWrapperDelegate?
